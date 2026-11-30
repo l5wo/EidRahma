@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<!--
+  ============================================================
+  index.html  =  هيكل الموقع (شنو موجود بالصفحة وبأي ترتيب)
+  ============================================================
+  - الألوان والتصميم كلها بملف style.css
+  - الكلام والتواريخ والألغاز والمنطق كله بملف script.js
+  - هذا الملف بس يحدد الأقسام. غالباً ما تحتاج تعدل عليه.
+
+  الملفات المطلوبة بنفس المجلد:
+    index.html   (هذا الملف)
+    style.css
+    script.js
+    photo.jpg    (الصورة)
+    voice.mp3    (البصمة، تنحط لما تسجلها)
+-->
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="claude:viewport-fit-sides" content="cover">
+  <title>هدية رحمة</title>
+
+  <!-- الخطوط من Google Fonts: Aref Ruqaa للعناوين، Tajawal للكلام -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Tajawal:wght@400;500;700&display=swap">
+
+  <!-- ملف التصميم -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- طبقة القلوب اللي تنزل (ترسمها script.js) -->
+  <canvas id="fx" aria-hidden="true"></canvas>
+
+  <!-- ==================== 1) الواجهة: الاسم + الشمعة + العد التنازلي ==================== -->
+  <header class="hero"><div class="wrap band">
+    <p class="eyebrow">هدية من حسام إلى</p>
+    <h1 class="name">رحمة</h1>
+
+    <!-- الشمعة (رسمة SVG). تنطفي بالضغط عليها يوم الميلاد -->
+    <svg id="candle" class="candle" viewBox="0 0 80 146" role="button" tabindex="0" aria-label="شمعة عيد الميلاد">
+      <g id="flame" class="flame">
+        <path d="M40 4 C54 26 58 38 40 54 C22 38 26 26 40 4Z" fill="#FFB347"/>
+        <path d="M40 24 C47 35 48 42 40 50 C32 42 33 35 40 24Z" fill="#FFE9A8"/>
+      </g>
+      <rect x="38" y="52" width="4" height="12" rx="1" fill="#F4E7EC"/>
+      <rect x="22" y="62" width="36" height="72" rx="4" fill="#FF7AAA"/>
+      <rect x="22" y="80" width="36" height="7" fill="#FFFFFF" fill-opacity=".55"/>
+      <rect x="22" y="104" width="36" height="7" fill="#FFFFFF" fill-opacity=".55"/>
+      <rect x="8" y="130" width="64" height="12" rx="6" fill="#F4E7EC"/>
+    </svg>
+
+    <!-- العد التنازلي: أيام / ساعات / دقايق / ثواني (script.js يحدثها كل ثانية) -->
+    <div id="count" class="count">
+      <div class="cell"><b id="cd">0</b><span>يوم</span></div>
+      <div class="cell"><b id="ch">0</b><span>ساعة</span></div>
+      <div class="cell"><b id="cm">0</b><span>دقيقة</span></div>
+      <div class="cell"><b id="cs">0</b><span>ثانية</span></div>
+    </div>
+
+    <p id="candleNote" class="note"></p>
+
+    <!-- يظهر بس بعد ما تنطفي الشمعة -->
+    <div id="bday" hidden>
+      <p class="wishes">كل عام وإنتِ حبيبتي يا رحمة</p>
+      <div class="row" style="justify-content:center"><button id="start" class="btn">ابدي هديتج</button></div>
+    </div>
+  </div></header>
+
+  <!-- ==================== 2) كبسولة الوقت: رسائل تنفتح كل يوم ==================== -->
+  <section class="band"><div class="wrap">
+    <h2>كبسولة الوقت</h2>
+    <p class="sub">ست رسائل، كل يوم وحدة تنفتح قبل يوم ميلادج.</p>
+    <div id="notes" class="notes"></div>
+  </div></section>
+
+  <!-- ==================== 3) لعبة الألغاز وكتاب الذكريات ==================== -->
+  <section id="game" class="band band-alt"><div class="wrap">
+    <h2>لعبة الألغاز</h2>
+    <p class="sub">ست ألغاز من سوالفنا. كل جواب صح يفتح صفحة من كتاب ذكرياتنا، والأخير يوصلج للهدية.</p>
+
+    <!-- قبل يوم الميلاد: اللعبة مقفلة -->
+    <div id="gameLocked" class="panel"><p>اللعبة تنفتح يوم ميلادج 12/7 مع منتصف الليل بتوقيت بغداد. لحد هسه، افتحي رسائل الكبسولة.</p></div>
+
+    <!-- بعد يوم الميلاد: اللعبة -->
+    <div id="gameBody" hidden>
+      <div id="riddle" class="panel">
+        <p id="qnum" class="qnum"></p>
+        <p id="q" class="q"></p>
+        <form id="form" autocomplete="off">
+          <input id="answer" type="text" placeholder="اكتبي جوابج هنا" aria-label="جوابج">
+          <div class="row">
+            <button class="btn" type="submit" id="check">تحققي</button>
+            <button class="btn ghost" type="button" id="hintBtn">تلميح</button>
+            <button class="btn" type="button" id="next" hidden>اللغز التالي</button>
+          </div>
+        </form>
+        <p id="fb" class="fb" aria-live="polite"></p>
+      </div>
+      <!-- كتاب الذكريات: كل لغز تحلينه تنضاف صفحة هنا -->
+      <div id="book" class="book"></div>
+    </div>
+  </div></section>
+
+  <!-- ==================== 4) الهدية (تظهر بعد آخر لغز) ==================== -->
+  <section id="gift" class="band" hidden><div class="wrap">
+    <h2>وصلتي للهدية</h2>
+    <p class="sub">كل شي هنا إلج يا رحومتي.</p>
+
+    <!-- عدد الأيام من أول يوم -->
+    <div class="panel" style="text-align:center">
+      <p class="sub" style="margin:0">من أول يوم، 2025/11/2، لهسه</p>
+      <p id="days" class="big">0</p>
+      <p>يوم وإنتِ بحياتي</p>
+    </div>
+
+    <!-- خريطة الرحلة (الخط الزمني) -->
+    <h2 style="margin-top:44px">خريطة رحلتنا</h2>
+    <ol id="map" class="tl"></ol>
+
+    <!-- بطاقات أسباب الحب (تنقلب بالضغط) -->
+    <h2 style="margin-top:34px">أسباب أحبج</h2>
+    <p class="sub">اضغطي على كل بطاقة.</p>
+    <div id="reasons" class="reasons"></div>
+
+    <!-- الصورة -->
+    <div id="photoBox" hidden>
+      <h2 style="margin-top:44px">صورتنا</h2>
+      <img id="photo" class="photo" alt="صورتنا">
+    </div>
+
+    <!-- الرسالة الختامية (تظهر سطر سطر) -->
+    <h2 style="margin-top:44px">رسالتي إلج</h2>
+    <div class="row"><button id="reveal" class="btn">اكشفي رسالتي</button></div>
+    <div id="msg" class="msg" aria-live="polite"></div>
+  </div></section>
+
+  <!-- كل المنطق بملف script.js (لازم يكون آخر شي بالصفحة) -->
+  <script src="script.js"></script>
+</body>
+</html>
