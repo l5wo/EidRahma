@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<!--
+  ============================================================
+  index.html  =  صفحة البداية (أول شي تشوفه رحمة)
+  ============================================================
+  صفحة بسيطة وحلوة، ما تكشف شي من الهدية. فيها زر يودي لصفحة الهدية
+  (birthday.html).
+
+  - التصميم بملف landing.css (يستخدم نفس ألوان style.css)
+  - إذا تريد تغير الكلام، غيره هنا مباشرة بين الوسوم.
+  - إذا تريد الزر يودي لملف ثاني، غير href="birthday.html" بالزر.
+-->
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="claude:viewport-fit-sides" content="cover">
+  <title>هدية رحمة</title>
+
+  <!-- الخطوط من Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Tajawal:wght@400;500;700&display=swap">
+
+  <!-- الألوان والخطوط الأساسية (مشتركة مع صفحة الهدية) -->
+  <link rel="stylesheet" href="style.css">
+  <!-- تصميم صفحة البداية بس -->
+  <link rel="stylesheet" href="landing.css">
+</head>
+<body>
+
+  <!-- قلوب تطلع ببطء بالخلفية (زخرفة بس) -->
+  <div class="hearts" aria-hidden="true">
+    <span style="--x:8%;  --s:18px; --d:11s; --delay:0s">♥</span>
+    <span style="--x:22%; --s:26px; --d:14s; --delay:3s">♥</span>
+    <span style="--x:38%; --s:16px; --d:10s; --delay:6s">♥</span>
+    <span style="--x:55%; --s:30px; --d:15s; --delay:1s">♥</span>
+    <span style="--x:70%; --s:20px; --d:12s; --delay:4s">♥</span>
+    <span style="--x:84%; --s:24px; --d:13s; --delay:7s">♥</span>
+    <span style="--x:94%; --s:16px; --d:9s;  --delay:2s">♥</span>
+  </div>
+
+  <main class="landing">
+    <div class="wrap land">
+
+      <!-- القلب الكبير (رسمة SVG) -->
+      <svg class="heart" viewBox="0 0 64 58" aria-hidden="true">
+        <path d="M32 56 C8 38 2 24 2 16 C2 8 8 2 16 2 C23 2 29 6 32 12 C35 6 41 2 48 2 C56 2 62 8 62 16 C62 24 56 38 32 56Z" fill="#FF7AAA"/>
+      </svg>
+
+      <p class="eyebrow">من حسام إلى</p>
+      <h1 class="name">رحمة</h1>
+
+      <p class="lead">حضرتلج شي صغير من قلبي بمناسبة عيد ميلادج.</p>
+
+      <!-- الزر: يودي لصفحة الهدية -->
+      <a class="btn go" href="birthday.html">افتحي الهدية</a>
+
+      <p class="soft">الهدية تنفتح كاملة يوم 12/7 مع منتصف الليل.</p>
+    </div>
+  </main>
+
+  <footer class="foot">صُنعت بحب</footer>
+
+</body>
+</html>

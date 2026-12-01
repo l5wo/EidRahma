@@ -1,0 +1,109 @@
+/* ==========================================================================
+   landing.css  =  تصميم صفحة البداية (index.html) بس
+   الألوان والخطوط تجي من style.css (غير الألوان من هناك).
+   ========================================================================== */
+
+/* الصفحة كلها: خلفية سودة مع توهج وردي من فوق */
+body {
+  background: radial-gradient(ellipse at 50% 0%, var(--glow) 0%, var(--bg) 65%) no-repeat, var(--bg);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* القسم الرئيسي: كل شي بالنص */
+.landing {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  padding-block: 56px 72px;
+}
+.land { display: grid; justify-items: center; gap: 6px; }
+
+/* القلب الكبير ينبض */
+.heart {
+  width: 72px;
+  height: auto;
+  margin-bottom: 10px;
+  filter: drop-shadow(0 0 18px rgba(255, 122, 170, .55));
+  animation: beat 1.8s ease-in-out infinite;
+}
+@keyframes beat {
+  0%, 100% { transform: scale(1); }
+  14%      { transform: scale(1.12); }
+  28%      { transform: scale(1); }
+  42%      { transform: scale(1.08); }
+}
+
+/* "من حسام إلى" و "رحمة" تستخدم .eyebrow و .name من style.css */
+.landing .eyebrow { color: var(--muted); }
+.landing .name { margin-top: 0; }
+
+/* الجملة تحت الاسم */
+.lead {
+  font-size: 1.2rem;
+  color: var(--fg);
+  max-width: 30ch;
+  text-wrap: balance;
+  margin-top: 10px;
+}
+
+/* زر "افتحي الهدية" */
+.btn.go {
+  margin-top: 26px;
+  padding: 14px 38px;
+  font-size: 1.15rem;
+  border-radius: 999px;                          /* زر دائري الأطراف */
+  box-shadow: 0 8px 28px rgba(255, 122, 170, .35);
+  transition: transform .2s, box-shadow .2s;
+}
+.btn.go:hover { transform: translateY(-2px); box-shadow: 0 12px 34px rgba(255, 122, 170, .5); }
+.btn.go:active { transform: translateY(0); }
+
+/* الملاحظة الصغيرة تحت الزر */
+.soft { color: var(--muted); font-size: .95rem; margin-top: 18px; }
+
+/* التذييل */
+.foot {
+  position: fixed;
+  inset: auto 0 0 0;
+  text-align: center;
+  color: var(--muted);
+  font-size: .85rem;
+  padding: 14px 16px calc(14px + env(safe-area-inset-bottom, 0px));
+  pointer-events: none;
+}
+
+/* القلوب الصاعدة بالخلفية */
+.hearts { position: fixed; inset: 0; overflow: hidden; pointer-events: none; z-index: 0; }
+.hearts span {
+  position: absolute;
+  bottom: -40px;
+  left: var(--x);
+  font-size: var(--s);
+  color: var(--accent);
+  opacity: 0;
+  animation: rise var(--d) linear var(--delay) infinite;
+}
+@keyframes rise {
+  0%   { transform: translateY(0) rotate(-8deg); opacity: 0; }
+  10%  { opacity: .35; }
+  90%  { opacity: .2; }
+  100% { transform: translateY(-110vh) rotate(10deg); opacity: 0; }
+}
+.landing { position: relative; z-index: 1; }
+
+/* ظهور المحتوى بهدوء عند فتح الصفحة */
+.land > * { animation: fade .9s both; }
+.land > *:nth-child(2) { animation-delay: .1s; }
+.land > *:nth-child(3) { animation-delay: .2s; }
+.land > *:nth-child(4) { animation-delay: .35s; }
+.land > *:nth-child(5) { animation-delay: .5s; }
+.land > *:nth-child(6) { animation-delay: .65s; }
+@keyframes fade { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+
+/* تقليل الحركة */
+@media (prefers-reduced-motion: reduce) {
+  .heart, .hearts span, .land > * { animation: none; }
+  .hearts { display: none; }
+}
